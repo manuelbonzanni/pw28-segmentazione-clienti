@@ -1,6 +1,6 @@
 # Approfondimenti
 
-Questo file raccoglie i dettagli implementativi secondari che, dopo la revisione dell'elaborato (dicembre 2026), sono stati spostati dalla relazione al repository. I numeri sono quelli prodotti da `src/evaluate.py` e archiviati in `results/`.
+Questo file raccoglie i dettagli implementativi secondari spostati dalla relazione al repository nella versione di dicembre 2026. I numeri sono quelli prodotti da `src/evaluate.py` e archiviati in `results/`.
 
 ## 1. Confronto fra algoritmi con protocollo uniforme
 
@@ -22,7 +22,7 @@ Configurazione degli algoritmi (`segmentation.make_model`): K-Means con iniziali
 
 - k = 4 è il valore con la silhouette più alta per tutti e tre gli algoritmi.
 - A k = 4 nessun algoritmo vince su entrambe le metriche: K-Means ha la silhouette più alta, Gaussian Mixture l'ARI più alto.
-- A k = 3 Gaussian Mixture e Ward producono la stessa partizione (ARI fra le due = 1,000): isolano nuovi e inattivi e fondono gli altri 326 clienti.
+- A k = 3 Gaussian Mixture e Ward producono la stessa partizione (ARI fra le due = 1,000): isolano 84 inattivi e 70 nuovi clienti; i restanti 326 clienti, fra cui 3 dei nuovi a k = 4, formano un unico gruppo.
 - A k = 5 Gaussian Mixture degrada (silhouette 0,273); Ward conserva l'ARI (0,603).
 - Anche Calinski-Harabasz è massimo a k = 4 per tutti e tre gli algoritmi; Davies-Bouldin è minimo a k = 4 per K-Means, mentre per Gaussian Mixture e Ward è minimo a k = 3, dove però i gruppi sono soltanto tre e molto sbilanciati.
 
@@ -57,19 +57,19 @@ La relazione riporta solo tre listati (profili del generatore, preprocessore, sc
 
 La suite (python -m unittest discover -s tests -v) comprende cinquantuno test, superati in pochi secondi, incluso il test di avvio della dashboard, che richiede Streamlit installato. Verificano, fra l’altro, il numero di clienti, il determinismo del generatore, l’unicità degli identificativi e l’assenza di colonne anagrafiche, la coerenza logica dei record, la pulizia (duplicati, negativi, mancanti), la normalizzazione (media zero, deviazione standard uno) e che ogni variabile selezionabile come asse nella dashboard sia tracciabile. Altri test riguardano la scelta di k nell’intervallo ammesso, la riproducibilità, la validità degli indici, la coerenza dei profili e l’accordo fra predict ed etichette di addestramento. Alcuni controllano l’assegnazione corretta di due clienti estremi (un cliente molto attivo fra i “fedeli”, uno inattivo fra gli “inattivi”) e la distinzione di un cliente nuovo da uno storico a parità di comportamento (effetto dell’anzianità). Altri coprono la gestione dei filtri della dashboard che lasciano pochi clienti o interi segmenti vuoti (nessuna eccezione), la validazione dei record dei nuovi clienti, l’esportazione del CSV anche con tabelle vuote, il salvataggio con identificativi progressivi senza modificare il file originale e l’inclusione dei soli primi N nuovi clienti nell’addestramento. Completano la suite la coerenza del confronto di riaddestramento, il funzionamento degli altri algoritmi e l’avvio della dashboard. Altri test coprono il grafico per zona e categoria della scheda Panoramica, la simulazione di campagna (ricalcolata a mano su un profilo di tre segmenti), lo scenario di conversione, la stabilità senza k-means++, l’allineamento dei profili latenti per identificativo, i nomi dei segmenti a k = 3, 4 e 5 e il caso delle richieste negative, che nella prima versione faceva fallire la pipeline.
 
-Dopo la revisione si sono aggiunti tre test sul confronto uniforme fra algoritmi (`TestUniformComparison`).
+Rispetto alla versione precedente si sono aggiunti tre test sul confronto uniforme fra algoritmi (`TestUniformComparison`). Il test di avvio della dashboard è saltato se Streamlit non è installato.
 
 ## 5. Stress test
 
-Lo stress test (Tabella 9) misura i tempi di esecuzione al crescere del numero di clienti da 500 a 100.000, generando dati con le stesse regole. I tempi dipendono dall’hardware e dal carico del sistema: quelli riportati sono stati misurati su un singolo computer, su un’altra macchina possono risultare diversi. Le misure di qualità, come la silhouette, non dipendono dal sistema. L’addestramento di un modello con k = 5 (il più oneroso fra i valori ammessi) passa da 0,09 a 2,4 secondi. La scansione dei valori di k (tre valori per le dimensioni maggiori, sette per le minori, con silhouette calcolata su un campione fino a 5.000 punti) passa da 0,8 a 6,5 secondi. La silhouette sul campione resta fra 0,435 e 0,466, quindi il comportamento del modello non dipende in modo marcato dalla dimensione. Il prototipo è adeguato ad una startup con decine di migliaia di clienti. Per dimensioni molto maggiori occorrerebbero varianti a blocchi (mini-batch K-Means) e l’interfaccia Streamlit andrebbe alimentata con risultati pre-calcolati.
+Lo stress test misura i tempi di esecuzione al crescere del numero di clienti da 500 a 100.000, generando dati con le stesse regole. I valori sono quelli dell'esecuzione versionata in `results/stress_test.csv` (la scansione di k usa sette valori fino a 10.000 clienti e tre oltre). I tempi dipendono dall'hardware e dal carico del sistema e cambiano a ogni esecuzione: su un'altra macchina possono risultare diversi. Le misure di qualità, come la silhouette, non dipendono dal sistema. L'addestramento di un modello con k = 5 (il più oneroso fra i valori ammessi) passa da circa 0,04 a 0,52 secondi. La scansione dei valori di k passa da 0,3 a 3,1 secondi. La silhouette sul campione resta fra 0,435 e 0,466, quindi il comportamento del modello non dipende in modo marcato dalla dimensione. Il prototipo è adeguato ad una startup con decine di migliaia di clienti. Per dimensioni molto maggiori occorrerebbero varianti a blocchi (mini-batch K-Means) e l'interfaccia Streamlit andrebbe alimentata con risultati pre-calcolati.
 
 | Clienti | Preparazione (s) | Scansione di k (s) | Fit k = 5 (s) | Silhouette (campione) |
 |---|---|---|---|---|
-| 500 | 0,010 | 0,77 | 0,09 | 0,466 |
-| 2.000 | 0,013 | 1,00 | 0,09 | 0,446 |
-| 10.000 | 0,037 | 3,17 | 0,10 | 0,440 |
-| 50.000 | 0,052 | 4,51 | 1,58 | 0,437 |
-| 100.000 | 0,122 | 6,46 | 2,37 | 0,435 |
+| 500 | 0,008 | 0,313 | 0,035 | 0,466 |
+| 2.000 | 0,009 | 0,721 | 0,042 | 0,446 |
+| 10.000 | 0,014 | 3,071 | 0,084 | 0,440 |
+| 50.000 | 0,027 | 1,695 | 0,246 | 0,437 |
+| 100.000 | 0,048 | 2,334 | 0,519 | 0,435 |
 
 ## 6. Ablazione delle variabili (k = 4 e k = 5)
 
@@ -92,7 +92,7 @@ Tassi di risposta, incrementi di spesa e costi per contatto sono ipotesi dichiar
 
 Per verificare quanto il risultato dipenda da questa ipotesi, i due scenari sono stati ricalcolati riducendo i tassi di risposta della campagna B al 75% e al 50% dei valori iniziali e considerando tre diversi costi per contatto: 0,20, 0,40 e 0,80 euro (tabella seguente, `results/sensibilita_campagna.csv`).
 
-L’analisi mostra che, con tassi di risposta dimezzati e un costo di 0,40 euro per contatto, i due scenari arrivano sostanzialmente allo stesso risultato (rapporto 0,98). Se il costo sale a 0,80 euro, invece, la campagna mirata mantiene il vantaggio anche con tassi di risposta dimezzati, grazie al minor numero di contatti. La campagna generica raggiunge un risultato equivalente a quello della mirata solo ipotizzando un tasso di risposta del 7,4%, rispetto al 4% previsto nello scenario iniziale.
+L’analisi mostra che, con tassi di risposta dimezzati e un costo di 0,40 euro per contatto, i due scenari arrivano sostanzialmente allo stesso risultato (rapporto 0,98). Se il costo sale a 0,80 euro, invece, la campagna mirata mantiene il vantaggio anche con tassi di risposta dimezzati, grazie al minor numero di contatti. Con i tassi di risposta pieni della campagna B (× 1), la campagna generica eguaglia il risultato netto della mirata (695 euro) solo se il suo tasso di risposta sale dal 4% al 7,4% (`tasso_A_di_pareggio` in `results/metrics.json`). Il valore 7,4% non vale quindi per lo scenario con tassi dimezzati.
 
 | Tassi di risposta di B | Costo per contatto (€) | Netto A (€) | Netto B (€) | B / A |
 |---|---|---|---|---|
@@ -105,8 +105,6 @@ L’analisi mostra che, con tassi di risposta dimezzati e un costo di 0,40 euro 
 | × 1 (ipotesi dichiarate) | 0,20 | 384 | 762 | 1,98 |
 | × 1 (ipotesi dichiarate) | 0,40 | 288 | 695 | 2,41 |
 | × 1 (ipotesi dichiarate) | 0,80 | 96 | 562 | 5,86 |
-
-Infine, rispetto alla versione del prototipo senza la variabile anzianità, che prevedeva cinque segmenti e un risultato netto di 1.029 euro, il vantaggio della campagna mirata risulta più contenuto. Questo perché il gruppo degli occasionali è diventato più ampio e meno redditizio. Il confronto evidenzia quindi quanto i risultati della simulazione dipendano anche dalla segmentazione scelta.
 
 ## 8. Altri miglioramenti possibili
 
