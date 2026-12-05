@@ -190,7 +190,7 @@ def main():
     # 4 decimali: le ultime cifre dei float cambiano fra macchine diverse e farebbero fallire il controllo in CI
     compare_configurations(X, truth).round(4).to_csv(C.RESULTS_DIR / "confronto_configurazioni.csv", index=False)
 
-    ablation(df, truth).to_csv(C.RESULTS_DIR / "ablazione_variabili.csv", index=False)
+    ablation(df, truth).round(4).to_csv(C.RESULTS_DIR / "ablazione_variabili.csv", index=False)
     seg = S.run_segmentation(df, k=k)
     out = S.assign_dataframe(df, seg)
     S.for_export(out).to_csv(C.RESULTS_DIR / "clienti_segmentati.csv", index=False)
