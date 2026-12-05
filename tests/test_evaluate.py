@@ -87,5 +87,31 @@ class TestStabilityAndAlignment(unittest.TestCase):
         self.assertEqual(len(a), len(self.df))
 
 
+class TestUniformComparison(unittest.TestCase):
+    """Il confronto fra algoritmi usa lo stesso protocollo: k = 3, 4, 5 per ciascuno."""
+    @classmethod
+    def setUpClass(cls):
+        cls.df, _ = S.clean_data(S.load_data())
+        cls.X = S.Preprocessor().fit(cls.df).transform(cls.df)
+        cls.comp = E.compare_configurations(cls.X, E.latent_profiles(cls.df))
+
+    def test_every_algorithm_is_evaluated_on_the_same_k(self):
+        self.assertEqual(len(self.comp), 9)
+        for algo, sub in self.comp.groupby("algoritmo"):
+            self.assertEqual(tuple(sorted(sub["k"])), tuple(C.K_ALLOWED), algo)
+
+    def test_metrics_are_valid(self):
+        self.assertTrue(self.comp["silhouette"].between(-1, 1).all())
+        self.assertTrue(self.comp["ARI_vs_profili_latenti"].between(-1, 1).all())
+        self.assertTrue((self.comp["gruppo_piu_grande"] <= len(self.df)).all())
+        self.assertTrue((self.comp["davies_bouldin"] > 0).all())
+        self.assertTrue((self.comp["calinski_harabasz"] > 0).all())
+
+    def test_k4_has_the_highest_silhouette_for_each_algorithm(self):
+        for algo, sub in self.comp.groupby("algoritmo"):
+            best = int(sub.loc[sub["silhouette"].idxmax(), "k"])
+            self.assertEqual(best, 4, algo)
+
+
 if __name__ == "__main__":
     unittest.main()

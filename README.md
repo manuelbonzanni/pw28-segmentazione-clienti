@@ -31,9 +31,10 @@ In `results/metrics.json` e `results/stress_test.csv` i tempi di esecuzione dipe
 | `src/segmentation.py` | Pulizia, log + standardizzazione, K-Means / GMM / Agglomerativo, scelta di k, profili e nomi dei segmenti, predizione su nuovi clienti |
 | `src/newclients.py` | Validazione e salvataggio dei nuovi clienti inseriti dalla dashboard, riaddestramento controllato con confronto prima/dopo |
 | `src/plots.py` | Grafici |
-| `src/evaluate.py` | Metriche, confronto configurazioni, stabilità (anche senza k-means++), simulazione di impatto con sensibilità, stress test |
+| `src/evaluate.py` | Metriche, confronto uniforme fra algoritmi (K-Means, GMM, Ward a k = 3, 4, 5), stabilità (anche senza k-means++), simulazione di impatto con sensibilità, stress test |
 | `src/app.py` | Dashboard Streamlit |
-| `tests/` | Test unitari/funzionali e smoke test della dashboard |
+| `tests/` | 51 test unitari/funzionali e smoke test della dashboard |
+| `docs/approfondimenti.md` | Dettagli implementativi spostati dalla relazione: confronto fra algoritmi, criticità del riaddestramento, elenco dei test, stress test, ablazione, sensibilità della simulazione |
 | `data/clienti.csv` | Dataset sintetico una riga per cliente |
 | `data/profilo_latente_verita.csv` | Profilo "vero" usato dal generatore, **solo per validare** il clustering |
 | `data/clienti_nuovi.csv`, `data/modello_attivo.json` | Generati dall'uso della dashboard (clienti inseriti; quanti sono inclusi nel modello). **Non versionati** |
@@ -43,6 +44,19 @@ In `results/metrics.json` e `results/stress_test.csv` i tempi di esecuzione dipe
 ## Dati (data/clienti.csv)
 `customer_id, zona, data_iscrizione, richieste_90g, importo_totale_90g, giorni_ultima_richiesta, categoria_preferita, piano`
 (`piano` = Pay-per-use / Plus / Trial). Data di riferimento: 2026-09-30. Circa il 3% di importi e giorni sono mancanti di proposito e vengono imputati in `clean_data` (richieste mancanti: 0 se l'ultima richiesta è oltre 90 giorni, altrimenti mediana degli attivi; importo: richieste x mediana del ticket; giorni: mediana separata fra attivi e inattivi).
+
+## Confronto fra algoritmi
+`evaluate.py` valuta K-Means, Gaussian Mixture e clustering gerarchico di Ward con lo stesso protocollo: k = 3, 4 e 5 per ciascuno,
+stesse variabili trasformate, silhouette e ARI rispetto ai profili latenti (`results/confronto_configurazioni.csv`).
+
+| Algoritmo | k = 3 (silhouette / ARI) | k = 4 (silhouette / ARI) | k = 5 (silhouette / ARI) |
+|---|---|---|---|
+| K-Means | 0,417 / 0,396 | **0,490 / 0,590** (adottata) | 0,453 / 0,548 |
+| Gaussian Mixture | 0,468 / 0,400 | 0,471 / 0,633 | 0,273 / 0,476 |
+| Ward | 0,468 / 0,400 | 0,479 / 0,600 | 0,401 / 0,603 |
+
+k = 4 ha la silhouette più alta con tutti e tre gli algoritmi; a k = 4 K-Means ha la silhouette più alta e Gaussian Mixture l'ARI più alto.
+Le stime economiche (campagna mirata, conversione dalla prova) sono simulazioni su ipotesi dichiarate in `src/config.py`, non risultati sperimentali.
 
 ## Riproducibilità
 Tutto dipende da `SEED = 42` in `src/config.py`. Due esecuzioni producono lo stesso CSV e la stessa partizione

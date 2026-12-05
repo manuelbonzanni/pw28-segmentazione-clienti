@@ -5,7 +5,7 @@ import time
 import numpy as np
 import pandas as pd
 from sklearn.metrics import adjusted_rand_score as ari
-from sklearn.metrics import silhouette_score
+from sklearn.metrics import calinski_harabasz_score, davies_bouldin_score, silhouette_score
 
 import config as C
 import generate_data as G
@@ -40,6 +40,20 @@ def bootstrap_stability(df, k, n_boot=30, seed=0):
         lab, _ = m.predict(df)
         vals.append(ari(full.labels, lab))
     return float(np.mean(vals)), float(np.std(vals))
+
+
+def compare_configurations(X, truth, algos=("kmeans", "gmm", "agglomerative"), ks=C.K_ALLOWED):
+    """Confronto uniforme: ogni algoritmo è valutato sugli stessi valori di k, con le stesse metriche"""
+    rows = []
+    for algo in algos:
+        for kk in ks:
+            _, lab = S.fit_labels(X, algo, kk)
+            rows.append(dict(algoritmo=algo, k=kk, silhouette=silhouette_score(X, lab),
+                             ARI_vs_profili_latenti=ari(truth, lab),
+                             davies_bouldin=davies_bouldin_score(X, lab),
+                             calinski_harabasz=calinski_harabasz_score(X, lab),
+                             gruppo_piu_grande=int(np.bincount(lab).max())))
+    return pd.DataFrame(rows)
 
 
 def ablation(df, truth, ks=(4, 5)):
@@ -172,14 +186,8 @@ def main():
     k = S.choose_k(scan)
     M = {"pulizia": report, "k_scelto": k}
 
-    # confronto di configurazioni (k = 3, 4, 5) e di algoritmi (a k scelto)
-    comp = []
-    for algo in ("kmeans", "gmm", "agglomerative"):
-        for kk in ((3, 4, 5) if algo == "kmeans" else (k,)):
-            _, lab = S.fit_labels(X, algo, kk)
-            comp.append(dict(algoritmo=algo, k=kk, silhouette=silhouette_score(X, lab),
-                             ARI_vs_profili_latenti=ari(truth, lab)))
-    pd.DataFrame(comp).to_csv(C.RESULTS_DIR / "confronto_configurazioni.csv", index=False)
+    # confronto di configurazioni: stesso protocollo (k = 3, 4, 5) per tutti e tre gli algoritmi
+    compare_configurations(X, truth).to_csv(C.RESULTS_DIR / "confronto_configurazioni.csv", index=False)
 
     ablation(df, truth).to_csv(C.RESULTS_DIR / "ablazione_variabili.csv", index=False)
     seg = S.run_segmentation(df, k=k)
