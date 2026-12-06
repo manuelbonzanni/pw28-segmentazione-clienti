@@ -112,3 +112,53 @@ L’analisi mostra che, con tassi di risposta dimezzati e un costo di 0,40 euro 
 - Importazione massiva dei clienti. Oltre all’inserimento del singolo cliente, un caricamento tramite file CSV, accompagnato da un modello scaricabile e dalla validazione di ogni riga, renderebbe più pratico l’aggiornamento del modello. Si tratta di una funzione utile nell’utilizzo quotidiano, ma non richiesta dalla traccia e per questo non implementata. Le relative difficoltà sono descritte nel paragrafo dedicato ai nuovi clienti.
 - Grafici interattivi. Attualmente i grafici della dashboard sono immagini statiche. Sostituirli con grafici interattivi, realizzati ad esempio con Altair o Plotly, permetterebbe di esplorare i dati attraverso tooltip, selezione dei segmenti dalla legenda e zoom. Queste possibilità di analisi sono oggi limitate e in parte sostituite dalla scheda con la tabella dei clienti.
 - Integrazione con strumenti operativi. L’ultimo passo sarebbe collegare i segmenti agli strumenti di marketing automation, come CRM e piattaforme e-mail, e registrare i risultati delle campagne. In questo modo sarebbe possibile utilizzare concretamente la segmentazione e alimentare un ciclo di apprendimento basato sui risultati delle azioni intraprese.
+
+## 9. Metriche aggiuntive
+
+Valori prodotti da `src/metriche_aggiuntive.py` (seme 42, k = 4 salvo dove indicato). I file completi sono in `results/`.
+
+**Silhouette per segmento** (`silhouette_riepilogo.csv`)
+
+| Segmento | Clienti | Silhouette media | Silhouette negative |
+|---|---|---|---|
+| Clienti fedeli ad alto valore | 147 | 0,44 | 0 |
+| Clienti occasionali | 176 | 0,35 | 3 |
+| Inattivi / a rischio abbandono | 84 | 0,67 | 0 |
+| Nuovi clienti in fase di prova | 73 | 0,71 | 0 |
+| Totale | 480 | 0,49 | 3 |
+
+**Test chi quadrato fra segmento e variabili non usate nel clustering** (`test_chi_quadrato.csv`)
+
+| Variabile | χ² | Gradi di libertà | p-value |
+|---|---|---|---|
+| Zona | 6,92 | 12 | 0,863 |
+| Categoria preferita | 75,41 | 12 | 3,07e-11 |
+| Piano | 438,12 | 6 | 1,77e-91 |
+
+**Partizioni a k = 3** (`confronto_partizioni_k3.csv`)
+
+- K-Means: 84 / 174 / 222 clienti.
+- Miscela di gaussiane e clustering gerarchico: 70 / 326 / 84 clienti. Le due partizioni coincidono (ARI = 1,0).
+- ARI fra K-Means e clustering gerarchico: 0,359.
+- Nella partizione gerarchica il gruppo di 326 clienti contiene 176 occasionali, 147 fedeli e 3 nuovi; il gruppo di 84 coincide con gli inattivi; il gruppo di 70 coincide con i nuovi (70 dei 73 nuovi).
+
+**Gruppi a k = 5** (`k5_occasionali.csv`)
+
+| Gruppo | Clienti | Richieste 90 gg | Importo 90 gg (€) | Giorni dall'ultima richiesta | Anzianità (giorni) | Quota Plus (%) | Quota Trial (%) |
+|---|---|---|---|---|---|---|---|
+| Clienti regolari | 95 | 2,24 | 87,50 | 36,4 | 132,5 | 29,5 | 0,0 |
+| Clienti occasionali | 103 | 1,57 | 59,35 | 41,7 | 218,8 | 16,5 | 0,0 |
+| Fedeli ad alto valore | 128 | 7,78 | 416,41 | 13,0 | 191,7 | 61,7 | 0,0 |
+| Nuovi in prova | 70 | 1,83 | 67,49 | 5,1 | 15,6 | 0,0 | 74,3 |
+| Inattivi | 84 | 0,00 | 0,00 | 153,5 | 205,6 | 2,4 | 0,0 |
+
+**Gruppi con sole variabili RFM, senza anzianità** (`rfm_senza_anzianita.csv`, K-Means con k = 4)
+
+| Gruppo | Clienti | Di cui iscritti da non più di 30 giorni | Quota iscritti da più di 60 giorni |
+|---|---|---|---|
+| 0 | 129 | 36 | 0,72 |
+| 1 | 84 | 0 | 1,00 |
+| 2 | 148 | 33 | 0,78 |
+| 3 | 119 | 1 | 0,99 |
+
+Dei 70 clienti iscritti da non più di 30 giorni, 36, 33 e 1 finiscono nei gruppi 0, 2 e 3. Il gruppo 1 ha 84 clienti, tutti iscritti da più di 60 giorni.

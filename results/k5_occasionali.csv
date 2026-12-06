@@ -1,0 +1,6 @@
+clienti,richieste_90g,importo_totale_90g,giorni_ultima_richiesta,anzianita_giorni,ricavo_totale,quota_clienti_%,quota_ricavi_%,categoria_prevalente,quota_plus_%,quota_trial_%,segmento
+84,0.00,0.00,153.51,205.60,0.00,17.50,0.00,Riparazioni,2.38,0.00,Inattivi / a rischio abbandono
+95,2.24,87.50,36.39,132.45,8312.35,19.79,11.47,Riparazioni,29.47,0.00,Clienti regolari
+128,7.78,416.41,13.02,191.72,53300.78,26.67,73.57,Riparazioni,61.72,0.00,Clienti fedeli ad alto valore
+103,1.57,59.35,41.67,218.79,6112.90,21.46,8.44,Pulizie,16.50,0.00,Clienti occasionali
+70,1.83,67.49,5.09,15.57,4724.18,14.58,6.52,Pulizie,0.00,74.29,Nuovi clienti in fase di prova

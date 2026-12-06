@@ -15,6 +15,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python src/generate_data.py       # 1) genera data/clienti.csv (480 clienti, seed 42)
 python src/evaluate.py            # 2) calcola segmenti e metriche -> results/
+python src/metriche_aggiuntive.py   # 2b) metriche aggiuntive: silhouette per cliente, chi quadrato, k = 3 e k = 5, verifica senza anzianità -> results/
 streamlit run src/app.py          # 3) apre la dashboard su http://localhost:8501
 python -m unittest discover -s tests -v   # 4) test automatici (opzionale, il test della dashboard è saltato se Streamlit non è installato)
 ```
@@ -34,6 +35,7 @@ In `results/metrics.json` e `results/stress_test.csv` i tempi di esecuzione dipe
 | `src/evaluate.py` | Metriche, confronto uniforme fra algoritmi (K-Means, GMM, Ward a k = 3, 4, 5), stabilità (anche senza k-means++), simulazione di impatto con sensibilità, stress test |
 | `src/app.py` | Dashboard Streamlit |
 | `tests/` | 51 test unitari/funzionali e smoke test della dashboard |
+| `src/metriche_aggiuntive.py` | Calcola in `results/` metriche non coperte da `evaluate.py`: `silhouette_per_cliente.csv`, `silhouette_riepilogo.csv`, `test_chi_quadrato.csv`, `confronto_partizioni_k3.csv`, `k5_occasionali.csv`, `rfm_senza_anzianita.csv` |
 | `docs/approfondimenti.md` | Dettagli implementativi spostati dalla relazione: confronto fra algoritmi, criticità del riaddestramento, elenco dei test, stress test, ablazione, sensibilità della simulazione |
 | `data/clienti.csv` | Dataset sintetico una riga per cliente |
 | `data/profilo_latente_verita.csv` | Profilo "vero" usato dal generatore, **solo per validare** il clustering |

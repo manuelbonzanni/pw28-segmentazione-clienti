@@ -13,5 +13,9 @@ jobs:
       # x riprodurre esattamente i risultati versionati
       - run: python src/generate_data.py && git diff --exit-code -- data/
       - run: python src/evaluate.py
+      # metriche aggiuntive (silhouette per cliente, chi quadrato, k = 3 e 5, verifica senza anzianità)
+      - run: python src/metriche_aggiuntive.py
+      # git diff non vede i file non tracciati: un output nuovo non versionato fa fallire il controllo
+      - run: test -z "$(git ls-files --others --exclude-standard -- results/)"
       # metrics.json contiene i tempi di esecuzione e stress_test.csv misura il tempo
       - run: git diff --exit-code -- results/ ':!results/metrics.json' ':!results/stress_test.csv'

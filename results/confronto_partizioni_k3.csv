@@ -1,0 +1,9 @@
+algoritmo,gruppo,clienti
+kmeans,sizes,84 / 174 / 222
+gmm,sizes,70 / 326 / 84
+agglomerative,sizes,326 / 84 / 70
+ARI gmm vs agglomerative,,1.0
+ARI kmeans vs agglomerative,,0.3587
+agglomerative k=3,gruppo 0,326 (Clienti occasionali: 176; Clienti fedeli ad alto valore: 147; Nuovi clienti in fase di prova: 3)
+agglomerative k=3,gruppo 1,84 (Inattivi / a rischio abbandono: 84)
+agglomerative k=3,gruppo 2,70 (Nuovi clienti in fase di prova: 70)

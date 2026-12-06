@@ -1,0 +1,481 @@
+customer_id,segmento,silhouette
+C0001,Clienti fedeli ad alto valore,0.6037
+C0002,Inattivi / a rischio abbandono,0.708
+C0003,Nuovi clienti in fase di prova,0.763
+C0004,Clienti occasionali,0.4673
+C0005,Inattivi / a rischio abbandono,0.6615
+C0006,Clienti occasionali,0.1581
+C0007,Clienti occasionali,0.5151
+C0008,Nuovi clienti in fase di prova,0.7341
+C0009,Clienti fedeli ad alto valore,0.4577
+C0010,Inattivi / a rischio abbandono,0.726
+C0011,Clienti fedeli ad alto valore,0.5332
+C0012,Clienti occasionali,0.4873
+C0013,Inattivi / a rischio abbandono,0.591
+C0014,Clienti occasionali,0.3686
+C0015,Clienti fedeli ad alto valore,0.2362
+C0016,Clienti fedeli ad alto valore,0.1236
+C0017,Clienti fedeli ad alto valore,0.6206
+C0018,Inattivi / a rischio abbandono,0.6009
+C0019,Clienti fedeli ad alto valore,0.5625
+C0020,Clienti fedeli ad alto valore,0.3155
+C0021,Clienti fedeli ad alto valore,0.2659
+C0022,Inattivi / a rischio abbandono,0.6621
+C0023,Clienti fedeli ad alto valore,0.561
+C0024,Clienti occasionali,0.4769
+C0025,Clienti occasionali,0.1044
+C0026,Inattivi / a rischio abbandono,0.6845
+C0027,Nuovi clienti in fase di prova,0.6979
+C0028,Clienti occasionali,0.5433
+C0029,Clienti occasionali,0.4564
+C0030,Clienti fedeli ad alto valore,0.5523
+C0031,Nuovi clienti in fase di prova,0.6835
+C0032,Clienti fedeli ad alto valore,0.4662
+C0033,Nuovi clienti in fase di prova,0.7538
+C0034,Inattivi / a rischio abbandono,0.7473
+C0035,Nuovi clienti in fase di prova,0.7886
+C0036,Clienti fedeli ad alto valore,0.0529
+C0037,Clienti occasionali,0.4798
+C0038,Clienti fedeli ad alto valore,0.4544
+C0039,Inattivi / a rischio abbandono,0.6885
+C0040,Clienti fedeli ad alto valore,0.6065
+C0041,Nuovi clienti in fase di prova,0.7374
+C0042,Clienti occasionali,0.4262
+C0043,Clienti fedeli ad alto valore,0.261
+C0044,Clienti occasionali,0.4015
+C0045,Clienti fedeli ad alto valore,0.5562
+C0046,Clienti occasionali,0.4353
+C0047,Inattivi / a rischio abbandono,0.7419
+C0048,Clienti fedeli ad alto valore,0.6228
+C0049,Clienti occasionali,0.1197
+C0050,Clienti fedeli ad alto valore,0.0341
+C0051,Nuovi clienti in fase di prova,0.7864
+C0052,Nuovi clienti in fase di prova,0.7555
+C0053,Inattivi / a rischio abbandono,0.551
+C0054,Inattivi / a rischio abbandono,0.6802
+C0055,Clienti occasionali,0.3754
+C0056,Clienti occasionali,0.5489
+C0057,Clienti fedeli ad alto valore,0.5156
+C0058,Clienti occasionali,0.0873
+C0059,Inattivi / a rischio abbandono,0.7156
+C0060,Clienti occasionali,0.131
+C0061,Inattivi / a rischio abbandono,0.5523
+C0062,Clienti occasionali,0.5458
+C0063,Clienti fedeli ad alto valore,0.6178
+C0064,Clienti fedeli ad alto valore,0.3559
+C0065,Clienti occasionali,0.4866
+C0066,Clienti occasionali,0.4406
+C0067,Clienti occasionali,0.3826
+C0068,Clienti fedeli ad alto valore,0.5704
+C0069,Clienti fedeli ad alto valore,0.6051
+C0070,Clienti occasionali,0.5206
+C0071,Clienti occasionali,0.3903
+C0072,Clienti fedeli ad alto valore,0.6021
+C0073,Clienti occasionali,0.4299
+C0074,Clienti fedeli ad alto valore,0.2719
+C0075,Nuovi clienti in fase di prova,0.2764
+C0076,Clienti fedeli ad alto valore,0.2383
+C0077,Clienti occasionali,0.4413
+C0078,Inattivi / a rischio abbandono,0.5504
+C0079,Nuovi clienti in fase di prova,0.6214
+C0080,Clienti fedeli ad alto valore,0.5484
+C0081,Inattivi / a rischio abbandono,0.5323
+C0082,Clienti fedeli ad alto valore,0.6091
+C0083,Clienti occasionali,0.1462
+C0084,Inattivi / a rischio abbandono,0.683
+C0085,Clienti fedeli ad alto valore,0.5542
+C0086,Clienti occasionali,0.2844
+C0087,Clienti occasionali,0.5645
+C0088,Clienti occasionali,0.2107
+C0089,Nuovi clienti in fase di prova,0.7261
+C0090,Clienti fedeli ad alto valore,0.4279
+C0091,Inattivi / a rischio abbandono,0.6036
+C0092,Clienti occasionali,0.1967
+C0093,Clienti occasionali,0.5612
+C0094,Inattivi / a rischio abbandono,0.6583
+C0095,Clienti fedeli ad alto valore,0.5135
+C0096,Inattivi / a rischio abbandono,0.752
+C0097,Clienti occasionali,0.382
+C0098,Clienti occasionali,0.5805
+C0099,Inattivi / a rischio abbandono,0.754
+C0100,Clienti fedeli ad alto valore,0.5253
+C0101,Nuovi clienti in fase di prova,0.7517
+C0102,Inattivi / a rischio abbandono,0.7364
+C0103,Clienti occasionali,0.2934
+C0104,Inattivi / a rischio abbandono,0.4151
+C0105,Clienti occasionali,0.0413
+C0106,Clienti fedeli ad alto valore,0.4084
+C0107,Inattivi / a rischio abbandono,0.707
+C0108,Clienti fedeli ad alto valore,0.6026
+C0109,Inattivi / a rischio abbandono,0.6754
+C0110,Clienti fedeli ad alto valore,0.5814
+C0111,Clienti fedeli ad alto valore,0.133
+C0112,Inattivi / a rischio abbandono,0.7449
+C0113,Clienti occasionali,0.0251
+C0114,Inattivi / a rischio abbandono,0.6853
+C0115,Inattivi / a rischio abbandono,0.7125
+C0116,Clienti fedeli ad alto valore,0.5361
+C0117,Clienti fedeli ad alto valore,0.0
+C0118,Clienti occasionali,0.1132
+C0119,Inattivi / a rischio abbandono,0.7326
+C0120,Clienti fedeli ad alto valore,0.5933
+C0121,Clienti fedeli ad alto valore,0.5148
+C0122,Clienti fedeli ad alto valore,0.5632
+C0123,Inattivi / a rischio abbandono,0.7269
+C0124,Clienti fedeli ad alto valore,0.5289
+C0125,Clienti fedeli ad alto valore,0.4132
+C0126,Clienti fedeli ad alto valore,0.3446
+C0127,Clienti fedeli ad alto valore,0.4017
+C0128,Nuovi clienti in fase di prova,0.7897
+C0129,Inattivi / a rischio abbandono,0.729
+C0130,Inattivi / a rischio abbandono,0.7566
+C0131,Clienti fedeli ad alto valore,0.3151
+C0132,Nuovi clienti in fase di prova,0.7617
+C0133,Clienti fedeli ad alto valore,0.2972
+C0134,Clienti fedeli ad alto valore,0.4638
+C0135,Clienti occasionali,0.1389
+C0136,Clienti occasionali,0.3059
+C0137,Inattivi / a rischio abbandono,0.6374
+C0138,Clienti fedeli ad alto valore,0.4158
+C0139,Clienti fedeli ad alto valore,0.2158
+C0140,Clienti fedeli ad alto valore,0.5119
+C0141,Clienti fedeli ad alto valore,0.5875
+C0142,Inattivi / a rischio abbandono,0.7286
+C0143,Nuovi clienti in fase di prova,0.7316
+C0144,Clienti fedeli ad alto valore,0.4917
+C0145,Inattivi / a rischio abbandono,0.7383
+C0146,Clienti fedeli ad alto valore,0.6022
+C0147,Clienti occasionali,0.0795
+C0148,Clienti occasionali,0.5668
+C0149,Clienti occasionali,0.4649
+C0150,Clienti fedeli ad alto valore,0.6112
+C0151,Clienti occasionali,0.4986
+C0152,Clienti occasionali,0.4538
+C0153,Clienti fedeli ad alto valore,0.4608
+C0154,Clienti fedeli ad alto valore,0.4896
+C0155,Inattivi / a rischio abbandono,0.6385
+C0156,Clienti occasionali,0.2913
+C0157,Clienti fedeli ad alto valore,0.6183
+C0158,Clienti occasionali,0.0276
+C0159,Inattivi / a rischio abbandono,0.7449
+C0160,Clienti fedeli ad alto valore,0.5146
+C0161,Clienti fedeli ad alto valore,0.1904
+C0162,Clienti occasionali,0.3491
+C0163,Inattivi / a rischio abbandono,0.7109
+C0164,Clienti fedeli ad alto valore,0.2628
+C0165,Nuovi clienti in fase di prova,0.7599
+C0166,Nuovi clienti in fase di prova,0.7788
+C0167,Clienti occasionali,0.5875
+C0168,Clienti occasionali,0.5936
+C0169,Clienti occasionali,0.1648
+C0170,Inattivi / a rischio abbandono,0.735
+C0171,Clienti occasionali,0.0233
+C0172,Nuovi clienti in fase di prova,0.7845
+C0173,Clienti fedeli ad alto valore,0.483
+C0174,Clienti occasionali,0.0244
+C0175,Clienti occasionali,0.0826
+C0176,Nuovi clienti in fase di prova,0.7881
+C0177,Clienti fedeli ad alto valore,0.1348
+C0178,Clienti occasionali,0.217
+C0179,Clienti fedeli ad alto valore,0.2117
+C0180,Clienti occasionali,0.5831
+C0181,Clienti fedeli ad alto valore,0.5914
+C0182,Clienti occasionali,0.597
+C0183,Clienti fedeli ad alto valore,0.1658
+C0184,Nuovi clienti in fase di prova,0.7226
+C0185,Nuovi clienti in fase di prova,0.7341
+C0186,Clienti fedeli ad alto valore,0.543
+C0187,Nuovi clienti in fase di prova,0.7199
+C0188,Clienti fedeli ad alto valore,0.5298
+C0189,Nuovi clienti in fase di prova,0.748
+C0190,Clienti occasionali,0.0122
+C0191,Clienti fedeli ad alto valore,0.5846
+C0192,Clienti occasionali,0.3677
+C0193,Inattivi / a rischio abbandono,0.6659
+C0194,Clienti occasionali,0.5984
+C0195,Clienti occasionali,0.1592
+C0196,Clienti occasionali,0.5676
+C0197,Nuovi clienti in fase di prova,0.5433
+C0198,Inattivi / a rischio abbandono,0.6901
+C0199,Nuovi clienti in fase di prova,0.7312
+C0200,Clienti fedeli ad alto valore,0.1173
+C0201,Clienti occasionali,0.1326
+C0202,Nuovi clienti in fase di prova,0.6771
+C0203,Nuovi clienti in fase di prova,0.7596
+C0204,Inattivi / a rischio abbandono,0.6696
+C0205,Clienti fedeli ad alto valore,0.4624
+C0206,Clienti occasionali,0.3412
+C0207,Clienti fedeli ad alto valore,0.3108
+C0208,Nuovi clienti in fase di prova,0.714
+C0209,Clienti occasionali,0.5916
+C0210,Clienti occasionali,0.3601
+C0211,Clienti occasionali,0.5974
+C0212,Clienti fedeli ad alto valore,0.491
+C0213,Clienti occasionali,0.0123
+C0214,Clienti occasionali,0.0689
+C0215,Nuovi clienti in fase di prova,0.7645
+C0216,Clienti fedeli ad alto valore,0.5777
+C0217,Nuovi clienti in fase di prova,0.7477
+C0218,Nuovi clienti in fase di prova,0.783
+C0219,Clienti fedeli ad alto valore,0.4867
+C0220,Clienti fedeli ad alto valore,0.5117
+C0221,Clienti fedeli ad alto valore,0.4721
+C0222,Nuovi clienti in fase di prova,0.7227
+C0223,Clienti occasionali,0.4223
+C0224,Clienti occasionali,0.4567
+C0225,Clienti fedeli ad alto valore,0.571
+C0226,Nuovi clienti in fase di prova,0.6948
+C0227,Clienti fedeli ad alto valore,0.3865
+C0228,Clienti fedeli ad alto valore,0.6143
+C0229,Clienti fedeli ad alto valore,0.6089
+C0230,Nuovi clienti in fase di prova,0.479
+C0231,Clienti occasionali,0.0367
+C0232,Inattivi / a rischio abbandono,0.6624
+C0233,Clienti occasionali,0.4577
+C0234,Clienti fedeli ad alto valore,0.4315
+C0235,Clienti occasionali,0.518
+C0236,Clienti occasionali,0.1672
+C0237,Inattivi / a rischio abbandono,0.7172
+C0238,Clienti fedeli ad alto valore,0.3799
+C0239,Clienti occasionali,0.5319
+C0240,Clienti occasionali,0.6032
+C0241,Clienti occasionali,0.155
+C0242,Clienti occasionali,0.5601
+C0243,Clienti occasionali,0.0647
+C0244,Clienti fedeli ad alto valore,0.546
+C0245,Clienti occasionali,0.1287
+C0246,Inattivi / a rischio abbandono,0.6236
+C0247,Clienti fedeli ad alto valore,0.4126
+C0248,Inattivi / a rischio abbandono,0.707
+C0249,Clienti occasionali,0.2889
+C0250,Nuovi clienti in fase di prova,0.7592
+C0251,Clienti occasionali,-0.018
+C0252,Clienti fedeli ad alto valore,0.4183
+C0253,Clienti fedeli ad alto valore,0.1335
+C0254,Nuovi clienti in fase di prova,0.788
+C0255,Inattivi / a rischio abbandono,0.7286
+C0256,Clienti occasionali,0.5411
+C0257,Clienti fedeli ad alto valore,0.5584
+C0258,Nuovi clienti in fase di prova,0.7765
+C0259,Clienti fedeli ad alto valore,0.5192
+C0260,Clienti fedeli ad alto valore,0.1356
+C0261,Clienti occasionali,0.0794
+C0262,Clienti occasionali,0.4548
+C0263,Clienti occasionali,0.3748
+C0264,Clienti occasionali,0.2494
+C0265,Nuovi clienti in fase di prova,0.743
+C0266,Clienti occasionali,0.5189
+C0267,Nuovi clienti in fase di prova,0.7842
+C0268,Inattivi / a rischio abbandono,0.6345
+C0269,Clienti occasionali,0.4997
+C0270,Clienti occasionali,0.3928
+C0271,Clienti occasionali,0.5784
+C0272,Inattivi / a rischio abbandono,0.7563
+C0273,Clienti occasionali,0.4354
+C0274,Clienti fedeli ad alto valore,0.2658
+C0275,Inattivi / a rischio abbandono,0.6881
+C0276,Clienti occasionali,0.4921
+C0277,Clienti occasionali,0.1633
+C0278,Inattivi / a rischio abbandono,0.614
+C0279,Clienti occasionali,0.0633
+C0280,Nuovi clienti in fase di prova,0.7526
+C0281,Inattivi / a rischio abbandono,0.6611
+C0282,Nuovi clienti in fase di prova,0.7414
+C0283,Inattivi / a rischio abbandono,0.6781
+C0284,Clienti occasionali,0.2899
+C0285,Clienti occasionali,0.1998
+C0286,Clienti occasionali,0.0587
+C0287,Nuovi clienti in fase di prova,0.7161
+C0288,Clienti occasionali,0.1686
+C0289,Inattivi / a rischio abbandono,0.6456
+C0290,Nuovi clienti in fase di prova,0.7676
+C0291,Clienti occasionali,0.5148
+C0292,Nuovi clienti in fase di prova,0.7464
+C0293,Clienti occasionali,0.3827
+C0294,Clienti fedeli ad alto valore,0.3898
+C0295,Clienti occasionali,0.3979
+C0296,Clienti occasionali,0.4938
+C0297,Clienti occasionali,0.1136
+C0298,Clienti fedeli ad alto valore,0.2126
+C0299,Clienti occasionali,0.3197
+C0300,Nuovi clienti in fase di prova,0.7806
+C0301,Clienti occasionali,0.4523
+C0302,Nuovi clienti in fase di prova,0.6277
+C0303,Clienti occasionali,0.56
+C0304,Clienti fedeli ad alto valore,0.2969
+C0305,Clienti occasionali,0.4955
+C0306,Inattivi / a rischio abbandono,0.6618
+C0307,Clienti occasionali,0.0729
+C0308,Nuovi clienti in fase di prova,0.6705
+C0309,Clienti occasionali,0.3376
+C0310,Clienti occasionali,0.0486
+C0311,Nuovi clienti in fase di prova,0.749
+C0312,Clienti fedeli ad alto valore,0.5423
+C0313,Inattivi / a rischio abbandono,0.7096
+C0314,Clienti fedeli ad alto valore,0.5882
+C0315,Clienti occasionali,0.252
+C0316,Clienti fedeli ad alto valore,0.4657
+C0317,Clienti occasionali,0.5955
+C0318,Clienti occasionali,0.337
+C0319,Clienti occasionali,0.4687
+C0320,Clienti fedeli ad alto valore,0.6214
+C0321,Clienti fedeli ad alto valore,0.4697
+C0322,Clienti fedeli ad alto valore,0.4811
+C0323,Clienti fedeli ad alto valore,0.278
+C0324,Clienti fedeli ad alto valore,0.5532
+C0325,Nuovi clienti in fase di prova,0.7559
+C0326,Inattivi / a rischio abbandono,0.647
+C0327,Clienti occasionali,0.588
+C0328,Clienti occasionali,-0.0004
+C0329,Clienti fedeli ad alto valore,0.5176
+C0330,Clienti occasionali,0.0105
+C0331,Inattivi / a rischio abbandono,0.7224
+C0332,Nuovi clienti in fase di prova,0.7608
+C0333,Clienti fedeli ad alto valore,0.2686
+C0334,Clienti fedeli ad alto valore,0.5445
+C0335,Nuovi clienti in fase di prova,0.6886
+C0336,Clienti fedeli ad alto valore,0.0718
+C0337,Clienti occasionali,0.604
+C0338,Clienti occasionali,0.2509
+C0339,Inattivi / a rischio abbandono,0.7292
+C0340,Clienti fedeli ad alto valore,0.6043
+C0341,Clienti occasionali,0.5164
+C0342,Inattivi / a rischio abbandono,0.7203
+C0343,Clienti fedeli ad alto valore,0.332
+C0344,Clienti occasionali,0.2762
+C0345,Inattivi / a rischio abbandono,0.7501
+C0346,Clienti occasionali,0.4523
+C0347,Clienti occasionali,0.555
+C0348,Clienti occasionali,0.4032
+C0349,Clienti occasionali,0.5849
+C0350,Clienti occasionali,0.562
+C0351,Clienti fedeli ad alto valore,0.5586
+C0352,Clienti fedeli ad alto valore,0.5372
+C0353,Clienti fedeli ad alto valore,0.6192
+C0354,Clienti occasionali,0.5162
+C0355,Nuovi clienti in fase di prova,0.7607
+C0356,Clienti occasionali,0.4179
+C0357,Inattivi / a rischio abbandono,0.6067
+C0358,Clienti fedeli ad alto valore,0.5368
+C0359,Nuovi clienti in fase di prova,0.7745
+C0360,Clienti occasionali,0.3963
+C0361,Clienti occasionali,0.5049
+C0362,Clienti occasionali,0.5435
+C0363,Clienti fedeli ad alto valore,0.2647
+C0364,Inattivi / a rischio abbandono,0.6279
+C0365,Clienti occasionali,0.5589
+C0366,Clienti fedeli ad alto valore,0.4821
+C0367,Clienti occasionali,0.4226
+C0368,Nuovi clienti in fase di prova,0.0984
+C0369,Inattivi / a rischio abbandono,0.5903
+C0370,Clienti fedeli ad alto valore,0.616
+C0371,Nuovi clienti in fase di prova,0.7018
+C0372,Inattivi / a rischio abbandono,0.5046
+C0373,Clienti fedeli ad alto valore,0.6108
+C0374,Clienti occasionali,0.5695
+C0375,Clienti fedeli ad alto valore,0.6204
+C0376,Clienti fedeli ad alto valore,0.3376
+C0377,Clienti fedeli ad alto valore,0.5196
+C0378,Inattivi / a rischio abbandono,0.6306
+C0379,Inattivi / a rischio abbandono,0.623
+C0380,Clienti occasionali,0.5887
+C0381,Clienti occasionali,0.576
+C0382,Inattivi / a rischio abbandono,0.6174
+C0383,Inattivi / a rischio abbandono,0.524
+C0384,Nuovi clienti in fase di prova,0.6711
+C0385,Clienti occasionali,0.5476
+C0386,Clienti occasionali,0.4968
+C0387,Clienti fedeli ad alto valore,0.3755
+C0388,Clienti occasionali,0.0632
+C0389,Inattivi / a rischio abbandono,0.5218
+C0390,Clienti occasionali,0.4124
+C0391,Inattivi / a rischio abbandono,0.6613
+C0392,Inattivi / a rischio abbandono,0.4838
+C0393,Clienti occasionali,0.4705
+C0394,Nuovi clienti in fase di prova,0.347
+C0395,Clienti occasionali,0.4005
+C0396,Clienti fedeli ad alto valore,0.2387
+C0397,Clienti occasionali,0.5559
+C0398,Clienti fedeli ad alto valore,0.5776
+C0399,Clienti occasionali,0.5981
+C0400,Clienti occasionali,0.1424
+C0401,Clienti occasionali,0.4772
+C0402,Clienti occasionali,0.3447
+C0403,Clienti fedeli ad alto valore,0.2626
+C0404,Clienti fedeli ad alto valore,0.4792
+C0405,Nuovi clienti in fase di prova,0.5468
+C0406,Clienti fedeli ad alto valore,0.5837
+C0407,Inattivi / a rischio abbandono,0.6067
+C0408,Inattivi / a rischio abbandono,0.6647
+C0409,Clienti fedeli ad alto valore,0.6059
+C0410,Clienti fedeli ad alto valore,0.4769
+C0411,Clienti occasionali,0.378
+C0412,Clienti fedeli ad alto valore,0.518
+C0413,Clienti occasionali,0.0189
+C0414,Nuovi clienti in fase di prova,0.7525
+C0415,Clienti occasionali,0.0828
+C0416,Nuovi clienti in fase di prova,0.7446
+C0417,Inattivi / a rischio abbandono,0.6482
+C0418,Clienti fedeli ad alto valore,0.523
+C0419,Nuovi clienti in fase di prova,0.7387
+C0420,Clienti occasionali,0.5394
+C0421,Clienti occasionali,0.2008
+C0422,Clienti fedeli ad alto valore,0.5819
+C0423,Clienti occasionali,0.4147
+C0424,Clienti fedeli ad alto valore,0.4489
+C0425,Nuovi clienti in fase di prova,0.7718
+C0426,Clienti occasionali,0.5722
+C0427,Clienti fedeli ad alto valore,0.0298
+C0428,Nuovi clienti in fase di prova,0.7295
+C0429,Inattivi / a rischio abbandono,0.7546
+C0430,Clienti fedeli ad alto valore,0.4464
+C0431,Clienti occasionali,0.5348
+C0432,Inattivi / a rischio abbandono,0.7516
+C0433,Clienti occasionali,0.4185
+C0434,Clienti occasionali,0.5652
+C0435,Clienti fedeli ad alto valore,0.5176
+C0436,Nuovi clienti in fase di prova,0.7442
+C0437,Clienti fedeli ad alto valore,0.6167
+C0438,Clienti fedeli ad alto valore,0.5039
+C0439,Clienti occasionali,0.1
+C0440,Inattivi / a rischio abbandono,0.7325
+C0441,Clienti occasionali,0.3603
+C0442,Clienti fedeli ad alto valore,0.3499
+C0443,Clienti fedeli ad alto valore,0.5132
+C0444,Clienti fedeli ad alto valore,0.5083
+C0445,Nuovi clienti in fase di prova,0.7626
+C0446,Clienti occasionali,0.1952
+C0447,Clienti occasionali,0.4767
+C0448,Clienti fedeli ad alto valore,0.592
+C0449,Clienti occasionali,0.4451
+C0450,Clienti occasionali,0.4483
+C0451,Clienti occasionali,0.5227
+C0452,Inattivi / a rischio abbandono,0.7162
+C0453,Clienti occasionali,0.0476
+C0454,Nuovi clienti in fase di prova,0.741
+C0455,Clienti occasionali,0.1915
+C0456,Inattivi / a rischio abbandono,0.7035
+C0457,Nuovi clienti in fase di prova,0.7806
+C0458,Clienti occasionali,0.4031
+C0459,Clienti occasionali,0.2422
+C0460,Clienti occasionali,0.4532
+C0461,Nuovi clienti in fase di prova,0.1012
+C0462,Clienti fedeli ad alto valore,0.2137
+C0463,Nuovi clienti in fase di prova,0.7873
+C0464,Clienti occasionali,0.4205
+C0465,Nuovi clienti in fase di prova,0.7386
+C0466,Clienti fedeli ad alto valore,0.3568
+C0467,Inattivi / a rischio abbandono,0.6009
+C0468,Nuovi clienti in fase di prova,0.7822
+C0469,Clienti fedeli ad alto valore,0.5671
+C0470,Inattivi / a rischio abbandono,0.6444
+C0471,Clienti occasionali,-0.0469
+C0472,Inattivi / a rischio abbandono,0.6738
+C0473,Clienti fedeli ad alto valore,0.6109
+C0474,Clienti occasionali,0.4045
+C0475,Clienti fedeli ad alto valore,0.4963
+C0476,Clienti occasionali,0.1793
+C0477,Clienti occasionali,0.1905
+C0478,Nuovi clienti in fase di prova,0.7851
+C0479,Inattivi / a rischio abbandono,0.7292
+C0480,Clienti fedeli ad alto valore,0.0293
